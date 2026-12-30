@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Arm Builder — Move the Ball!</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>⛏️ ROBOT ARM BUILDER</h1>
+  <p>Move the <b>red ball</b> from <b>A</b> to the <b>B flag</b>! Build a program with 15° blocks.</p>
+</header>
+
+<main>
+  <section class="stage-panel">
+    <canvas id="stage" width="720" height="540"></canvas>
+    <div class="hud" id="hud">
+      <span>Base <b id="hudBase">0°</b></span>
+      <span>Shoulder <b id="hudShoulder">90°</b></span>
+      <span>Elbow <b id="hudElbow">0°</b></span>
+      <span>Gripper <b id="hudGrip">OPEN</b></span>
+      <span>Level <b id="hudLevel">1</b></span>
+    </div>
+    <div id="banner" class="banner" hidden></div>
+    <div class="controls">
+      <button id="runBtn" class="btn run">▶ Run</button>
+      <button id="resetBtn" class="btn">↺ Reset Arm</button>
+      <button id="solutionBtn" class="btn solution">💡 Show Solution</button>
+      <button id="submitBtn" class="btn submit">✅ Submit &amp; New Level</button>
+      <button id="clearBtn" class="btn">🗑 Clear</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>🧱 Action Blocks</h2>
+      <p class="hint">Drag into the program — or click to add. Every turn is 15°.</p>
+      <div id="palette"></div>
+    </section>
+    <section class="panel">
+      <h2>📜 Your Program <span id="stepCount"></span></h2>
+      <div id="sequence"></div>
+    </section>
+    <section class="panel help">
+      <h2>❓ How to Play</h2>
+      <ol>
+        <li>Find the ball at <b>A</b> and the flag at <b>B</b>.</li>
+        <li>Move the arm over A, then <b>Close Gripper</b> to grab it.</li>
+        <li>Move over B, then <b>Open Gripper</b> to drop it. 🎉</li>
+        <li>Base turns 360°, Shoulder 0–90°, Elbow −90° to +90°.</li>
+        <li>Stuck? <b>Show Solution</b> fills in one working program.</li>
+      </ol>
+    </section>
+  </aside>
+</main>
+
+<script src="js/kinematics.js"></script>
+<script src="js/level.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/program.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
